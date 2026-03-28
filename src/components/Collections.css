@@ -1,0 +1,156 @@
+.collections-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+.collection-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 240px;
+  display: flex;
+  align-items: flex-end;
+  transition: var(--transition-smooth);
+  border: 1px solid var(--border-primary);
+  animation: fadeInUp 0.5s ease-out both;
+  background: var(--bg-card);
+}
+
+.collection-card--large {
+  grid-column: span 2;
+  min-height: 300px;
+}
+
+.collection-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.collection-card-bg {
+  position: absolute;
+  inset: 0;
+  transition: var(--transition-slow);
+  opacity: 0.08;
+}
+
+.collection-card-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-theme="dark"] .collection-card-bg {
+  opacity: 0.5;
+}
+
+.collection-card:hover .collection-card-bg {
+  transform: scale(1.03);
+  opacity: 0.12;
+}
+
+[data-theme="dark"] .collection-card:hover .collection-card-bg {
+  opacity: 0.6;
+}
+
+.collection-card-specs-bg {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-60%);
+  color: var(--text-primary);
+  opacity: 0.04;
+  transition: var(--transition-slow);
+  pointer-events: none;
+}
+
+.collection-card:hover .collection-card-specs-bg {
+  opacity: 0.08;
+  transform: translateY(-60%) scale(1.05);
+}
+
+[data-theme="dark"] .collection-card-specs-bg {
+  opacity: 0.06;
+}
+
+[data-theme="dark"] .collection-card:hover .collection-card-specs-bg {
+  opacity: 0.1;
+}
+
+.collection-card-content {
+  position: relative;
+  z-index: 1;
+  padding: 28px;
+  width: 100%;
+}
+
+.collection-card-count {
+  font-family: var(--font-accent);
+  font-size: 0.52rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.collection-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  letter-spacing: -0.2px;
+}
+
+.collection-card-sub {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  font-weight: 300;
+}
+
+.collection-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: var(--transition-smooth);
+}
+
+.collection-card:hover .collection-card-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1024px) {
+  .collections-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .collection-card--large {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .collections-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-card--large {
+    grid-column: span 1;
+  }
+}

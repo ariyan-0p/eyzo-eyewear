@@ -1,0 +1,293 @@
+/* ===== OVERLAY ===== */
+.cam-tryon-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: camFadeIn 0.3s ease;
+}
+
+@keyframes camFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cam-tryon {
+  position: relative;
+  width: 96vw;
+  max-width: 680px;
+  height: 92vh;
+  max-height: 820px;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: camSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes camSlideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== HEADER ===== */
+.cam-tryon-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: rgba(0, 0, 0, 0.6);
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.cam-tryon-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cam-tryon-brand {
+  font-family: var(--font-accent);
+  font-size: 0.48rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.cam-tryon-name {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.2px;
+}
+
+.cam-tryon-close {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.cam-tryon-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== VIEWPORT ===== */
+.cam-tryon-viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a0a;
+}
+
+.cam-tryon-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cam-tryon-captured {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== LOADER ===== */
+.cam-tryon-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 3;
+}
+
+.cam-tryon-loader span {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-heading);
+  letter-spacing: 0.5px;
+  text-align: center;
+  max-width: 280px;
+}
+
+.cam-tryon-spinner {
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--accent-gold);
+  border-radius: 50%;
+  animation: camSpin 0.8s linear infinite;
+}
+
+@keyframes camSpin {
+  to { transform: rotate(360deg); }
+}
+
+.cam-tryon-no-overlay {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 3;
+}
+
+.cam-tryon-no-overlay p {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ===== CONTROLS ===== */
+.cam-tryon-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 18px 20px;
+  background: rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+}
+
+.cam-ctrl-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  color: #ffffff;
+  transition: var(--transition-fast);
+}
+
+.cam-ctrl-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.cam-ctrl-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Shutter button */
+.cam-capture-btn {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  padding: 4px;
+  transition: var(--transition-fast);
+}
+
+.cam-capture-btn span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: var(--transition-fast);
+}
+
+.cam-capture-btn:hover:not(:disabled) span {
+  background: var(--accent-gold);
+}
+
+.cam-capture-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.cam-capture-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Text buttons for captured state */
+.cam-ctrl-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  transition: var(--transition-fast);
+  cursor: pointer;
+}
+
+.cam-ctrl-text:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.cam-ctrl-text--primary {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+}
+
+.cam-ctrl-text--primary:hover {
+  background: var(--accent-gold-light);
+  border-color: var(--accent-gold-light);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .cam-tryon {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+  }
+
+  .cam-tryon-header {
+    padding: 12px 16px;
+  }
+
+  .cam-tryon-name {
+    font-size: 0.88rem;
+  }
+
+  .cam-tryon-controls {
+    padding: 14px 16px;
+  }
+
+  .cam-ctrl-text {
+    padding: 10px 18px;
+    font-size: 0.68rem;
+  }
+}

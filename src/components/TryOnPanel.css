@@ -1,0 +1,356 @@
+/* ===== TRIGGER BUTTON ===== */
+.tryon-panel-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: transparent;
+  border: 1px solid var(--accent-gold-dim);
+  color: var(--accent-gold);
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  width: 100%;
+  justify-content: center;
+}
+
+.tryon-panel-trigger:hover {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: #ffffff;
+}
+
+/* ===== PANEL ===== */
+.tryon-panel {
+  margin-top: 28px;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-card);
+  animation: tryonPanelIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes tryonPanelIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tryon-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.tryon-panel-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.tryon-panel-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.tryon-panel-close {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border-primary);
+  color: var(--text-secondary);
+  transition: var(--transition-fast);
+}
+
+.tryon-panel-close:hover {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+/* ===== BUTTONS ===== */
+.tryon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  text-decoration: none;
+}
+
+.tryon-btn--primary {
+  background: var(--accent-gold);
+  border: 1px solid var(--accent-gold);
+  color: #ffffff;
+}
+
+.tryon-btn--primary:hover {
+  background: var(--accent-gold-light);
+  border-color: var(--accent-gold-light);
+}
+
+.tryon-btn--outline {
+  background: transparent;
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+}
+
+.tryon-btn--outline:hover {
+  border-color: var(--text-primary);
+}
+
+.tryon-btn--full {
+  width: 100%;
+}
+
+/* ===== UPLOAD ZONE ===== */
+.tryon-upload {
+  padding: 24px;
+}
+
+.tryon-upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 20px;
+  border: 2px dashed var(--border-primary);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.tryon-upload-zone:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: var(--accent-gold-dim);
+}
+
+.tryon-upload-label {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.tryon-upload-zone:hover .tryon-upload-label {
+  color: var(--accent-gold);
+}
+
+.tryon-upload-hint {
+  font-size: 0.72rem;
+  opacity: 0.6;
+}
+
+.tryon-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.tryon-divider::before,
+.tryon-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-primary);
+}
+
+.tryon-divider span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ===== CAMERA ===== */
+.tryon-camera {
+  padding: 24px;
+}
+
+.tryon-camera-video {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  background: #000;
+  display: block;
+}
+
+.tryon-camera-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.tryon-camera-actions .tryon-btn {
+  flex: 1;
+}
+
+/* ===== PREVIEW ===== */
+.tryon-preview {
+  padding: 24px;
+}
+
+.tryon-preview-img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border: 1px solid var(--border-primary);
+}
+
+.tryon-preview-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.tryon-preview-actions .tryon-btn {
+  flex: 1;
+}
+
+/* ===== LOADING ===== */
+.tryon-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.tryon-loading-ring {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--border-primary);
+  border-top-color: var(--accent-gold);
+  border-radius: 50%;
+  animation: tryonSpin 0.8s linear infinite;
+  margin-bottom: 18px;
+}
+
+@keyframes tryonSpin {
+  to { transform: rotate(360deg); }
+}
+
+.tryon-loading-text {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.tryon-loading-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ===== RESULT ===== */
+.tryon-result {
+  padding: 24px;
+}
+
+.tryon-result-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-surface);
+}
+
+.tryon-result-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.tryon-result-actions .tryon-btn {
+  flex: 1;
+}
+
+/* ===== ERROR ===== */
+.tryon-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.tryon-error svg {
+  color: #ef4444;
+  margin-bottom: 14px;
+}
+
+.tryon-error-msg {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  max-width: 320px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.tryon-inline-error {
+  margin: 0 24px 20px;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.12);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .tryon-panel-header {
+    padding: 16px 18px;
+  }
+
+  .tryon-upload,
+  .tryon-preview,
+  .tryon-camera,
+  .tryon-result,
+  .tryon-loading,
+  .tryon-error {
+    padding: 18px;
+  }
+
+  .tryon-upload-zone {
+    padding: 24px 16px;
+  }
+
+  .tryon-btn {
+    padding: 11px 18px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tryon-panel-trigger {
+    padding: 12px 20px;
+    font-size: 0.7rem;
+  }
+
+  .tryon-preview-actions,
+  .tryon-camera-actions,
+  .tryon-result-actions {
+    flex-direction: column;
+  }
+}
