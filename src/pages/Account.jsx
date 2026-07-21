@@ -1,7 +1,23 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { api, getImageUrl } from '../utils/api'
+import { formatPrice } from '../utils/formatPrice'
 import './Auth.css'
+
+const STATUS_LABEL = {
+  pending: 'Pending',
+  confirmed: 'Confirmed',
+  shipped: 'Shipped',
+  delivered: 'Delivered',
+  cancelled: 'Cancelled',
+}
+
+const fmtDate = (d) => {
+  try {
+    return new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+  } catch { return '' }
+}
 
 export default function Account() {
   const { user, logout, updateProfile, openAuthModal } = useAuth()
@@ -11,6 +27,8 @@ export default function Account() {
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const [error, setError] = useState('')
+  const [orders, setOrders] = useState([])
+  const [ordersLoading, setOrdersLoading] = useState(true)
 
   const handleLogout = () => {
     logout()
@@ -38,6 +56,17 @@ export default function Account() {
       openAuthModal('login')
     }
   }, [user, navigate, openAuthModal])
+
+  useEffect(() => {
+    if (!user) return
+    let cancelled = false
+    setOrdersLoading(true)
+    api.get('/orders/mine')
+      .then((res) => { if (!cancelled) setOrders(Array.isArray(res) ? res : []) })
+      .catch(() => { if (!cancelled) setOrders([]) })
+      .finally(() => { if (!cancelled) setOrdersLoading(false) })
+    return () => { cancelled = true }
+  }, [user])
 
   if (!user) return null
 
@@ -79,11 +108,9 @@ export default function Account() {
               <h3 className="account-card-title">Account</h3>
               <div className="account-info-row">
                 <span className="account-info-label">Member since</span>
-                <span className="account-info-value">{new Date().getFullYear()}</span>
-              </div>
-              <div className="account-info-row">
-                <span className="account-info-label">Account type</span>
-                <span className="account-info-value account-badge">{user.role}</span>
+                <span className="account-info-value">
+                  {user.createdAt ? new Date(user.createdAt).getFullYear() : new Date().getFullYear()}
+                </span>
               </div>
             </div>
 
@@ -94,6 +121,60 @@ export default function Account() {
               Sign Out
             </button>
           </div>
+        </div>
+
+        {/* ===== My Orders ===== */}
+        <div className="account-orders">
+          <h3 className="account-card-title">My Orders</h3>
+
+          {ordersLoading ? (
+            <p className="account-orders-empty">Loading your orders…</p>
+          ) : orders.length === 0 ? (
+            <div className="account-orders-empty">
+              <p>You haven&apos;t placed any orders yet.</p>
+              <Link to="/shop" className="account-orders-shop">Browse the collection &rarr;</Link>
+            </div>
+          ) : (
+            <div className="account-orders-list">
+              {orders.map((o) => (
+                <div key={o._id} className="account-order">
+                  <div className="account-order-head">
+                    <div>
+                      <span className="account-order-number">{o.orderNumber}</span>
+                      <span className="account-order-date">{fmtDate(o.createdAt)}</span>
+                    </div>
+                    <span className={`account-order-status account-order-status--${o.status}`}>
+                      {STATUS_LABEL[o.status] || o.status}
+                    </span>
+                  </div>
+
+                  <div className="account-order-items">
+                    {o.items.map((it, idx) => {
+                      const img = getImageUrl(it.image)
+                      return (
+                        <div key={idx} className="account-order-item">
+                          <div className="account-order-thumb">
+                            {img ? <img src={img} alt={it.name} /> : <span>◇</span>}
+                          </div>
+                          <div className="account-order-item-info">
+                            {it.brand && <span className="account-order-brand">{it.brand}</span>}
+                            <span className="account-order-name">{it.name || it.modelNumber || 'Item'}</span>
+                            <span className="account-order-qty">Qty {it.quantity} &middot; &#8377;{formatPrice(it.price)}</span>
+                          </div>
+                          <span className="account-order-line-total">&#8377;{formatPrice(it.price * it.quantity)}</span>
+                        </div>
+                      )
+                    })}
+                  </div>
+
+                  <div className="account-order-foot">
+                    <span>Total</span>
+                    <span className="account-order-total">&#8377;{formatPrice(o.total)}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </main>

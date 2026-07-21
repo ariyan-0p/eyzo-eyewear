@@ -1,4 +1,6 @@
 import { createContext, useContext, useReducer, useCallback } from 'react'
+import { useSiteSale } from './SiteSaleContext'
+import { effectivePrice as priceFor } from '../utils/pricing'
 
 const CartContext = createContext(null)
 
@@ -13,7 +15,10 @@ const cartReducer = (state, action) => {
         return {
           ...state,
           items: state.items.map(i =>
-            getId(i) === payloadId ? { ...i, quantity: i.quantity + 1 } : i
+            getId(i) === payloadId
+              // bump quantity; adopt the latest tint selection if one was passed
+              ? { ...i, quantity: i.quantity + 1, tint: action.payload.tint !== undefined ? action.payload.tint : i.tint }
+              : i
           ),
         }
       }
@@ -43,6 +48,7 @@ const cartReducer = (state, action) => {
 
 export function CartProvider({ children }) {
   const [state, dispatch] = useReducer(cartReducer, { items: [], isOpen: false })
+  const { siteSale } = useSiteSale()
 
   const addItem = useCallback((product) => {
     dispatch({ type: 'ADD_ITEM', payload: product })
@@ -70,7 +76,9 @@ export function CartProvider({ children }) {
   }, [])
 
   const itemCount = state.items.reduce((sum, i) => sum + i.quantity, 0)
-  const total = state.items.reduce((sum, i) => sum + i.price * i.quantity, 0)
+  const total = state.items.reduce((sum, i) => sum + priceFor(i, siteSale) * i.quantity, 0)
+  const totalOriginal = state.items.reduce((sum, i) => sum + i.price * i.quantity, 0)
+  const savings = totalOriginal - total
 
   return (
     <CartContext.Provider value={{
@@ -78,6 +86,8 @@ export function CartProvider({ children }) {
       isOpen: state.isOpen,
       itemCount,
       total,
+      totalOriginal,
+      savings,
       addItem,
       removeItem,
       updateQuantity,

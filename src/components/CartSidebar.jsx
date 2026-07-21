@@ -1,15 +1,22 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import { useSiteSale } from '../context/SiteSaleContext'
+import { computePrice } from '../utils/pricing'
 import { SpecsIcon } from './SpecsIcon'
 import { formatPrice } from '../utils/formatPrice'
-function getImageUrl(path) {
-  if (!path) return ''
-  if (path.startsWith('http') || path.startsWith('data:')) return path
-  return ''
-}
+import { getImageUrl } from '../utils/api'
+import CheckoutModal from './CheckoutModal'
 import './CartSidebar.css'
 
 export default function CartSidebar() {
-  const { items, isOpen, setCartOpen, removeItem, updateQuantity, total, itemCount } = useCart()
+  const { items, isOpen, setCartOpen, removeItem, updateQuantity, total, totalOriginal, savings, itemCount } = useCart()
+  const { siteSale } = useSiteSale()
+  const [checkoutOpen, setCheckoutOpen] = useState(false)
+
+  const priceFor = (item) => computePrice(item, siteSale)
+  const hasDiscount = (item) => priceFor(item).discountPct > 0
+  const effective = (item) => priceFor(item).effective
 
   return (
     <>
@@ -17,8 +24,8 @@ export default function CartSidebar() {
       <aside className={`cart-sidebar ${isOpen ? 'open' : ''}`}>
         <div className="cart-header">
           <div>
-            <h3 className="cart-title">Your Cart</h3>
-            <span className="cart-count">{itemCount} {itemCount === 1 ? 'item' : 'items'}</span>
+            <h3 className="cart-title">Your Selections</h3>
+            <span className="cart-count">{itemCount} {itemCount === 1 ? 'piece' : 'pieces'}</span>
           </div>
           <button className="cart-close" onClick={() => setCartOpen(false)} aria-label="Close cart">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
@@ -42,15 +49,32 @@ export default function CartSidebar() {
           ) : (
             items.map(item => (
               <div key={item._id || item.id} className="cart-item">
-                <div className="cart-item-image" style={{ background: item.gradient }}>
+                <Link
+                  to={`/product/${item._id || item.id}`}
+                  className="cart-item-image"
+                  style={{ background: item.gradient }}
+                  onClick={() => setCartOpen(false)}
+                >
                   {getImageUrl(item.image) ? (
                     <img src={getImageUrl(item.image)} alt={item.name} className="cart-item-img" />
                   ) : (
                     <SpecsIcon type={item.category} size={32} className="cart-item-specs" />
                   )}
-                </div>
+                </Link>
                 <div className="cart-item-info">
-                  <h4 className="cart-item-name">{item.name}</h4>
+                  <Link
+                    to={`/product/${item._id || item.id}`}
+                    className="cart-item-name"
+                    onClick={() => setCartOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                  {item.tint && (
+                    <span className="cart-item-tint">
+                      <span className="cart-item-tint-dot" style={{ background: item.tint.swatch }} />
+                      Lens: {item.tint.name}
+                    </span>
+                  )}
                   <p className="cart-item-tagline">{item.tagline}</p>
                   <div className="cart-item-bottom">
                     <div className="cart-qty">
@@ -58,7 +82,12 @@ export default function CartSidebar() {
                       <span>{item.quantity}</span>
                       <button onClick={() => updateQuantity(item._id || item.id, item.quantity + 1)}>+</button>
                     </div>
-                    <span className="cart-item-price">&#8377;{formatPrice(item.price * item.quantity)}</span>
+                    <div className="cart-item-prices">
+                      {hasDiscount(item) && (
+                        <span className="cart-item-price-old">&#8377;{formatPrice(item.price * item.quantity)}</span>
+                      )}
+                      <span className="cart-item-price">&#8377;{formatPrice(effective(item) * item.quantity)}</span>
+                    </div>
                   </div>
                 </div>
                 <button className="cart-item-remove" onClick={() => removeItem(item._id || item.id)} aria-label="Remove item">
@@ -74,11 +103,26 @@ export default function CartSidebar() {
 
         {items.length > 0 && (
           <div className="cart-footer">
+            {savings > 0 && (
+              <>
+                <div className="cart-subtotal-row">
+                  <span>Subtotal</span>
+                  <span className="cart-subtotal-old">&#8377;{formatPrice(totalOriginal)}</span>
+                </div>
+                <div className="cart-subtotal-row cart-subtotal-row--savings">
+                  <span>You save</span>
+                  <span>&minus;&#8377;{formatPrice(savings)}</span>
+                </div>
+              </>
+            )}
             <div className="cart-total">
               <span>Total</span>
               <span className="cart-total-price">&#8377;{formatPrice(total)}</span>
             </div>
-            <button className="btn-primary cart-checkout">
+            <button
+              className="btn-primary cart-checkout"
+              onClick={() => { setCartOpen(false); setCheckoutOpen(true) }}
+            >
               Checkout
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12" />
@@ -88,6 +132,8 @@ export default function CartSidebar() {
           </div>
         )}
       </aside>
+
+      <CheckoutModal open={checkoutOpen} onClose={() => setCheckoutOpen(false)} />
     </>
   )
 }

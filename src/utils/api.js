@@ -8,7 +8,13 @@ export function getImageUrl(path) {
 }
 
 async function request(endpoint, options = {}) {
-  const token = localStorage.getItem('eyzo-token') || localStorage.getItem('eyzo-admin-token')
+  // In the admin area use the admin token; on the storefront use the customer token.
+  // This prevents a logged-in customer's token from shadowing the admin's (which
+  // otherwise bounces the admin straight back to the login screen).
+  const onAdmin = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')
+  const token = onAdmin
+    ? (localStorage.getItem('eyzo-admin-token') || localStorage.getItem('eyzo-token'))
+    : (localStorage.getItem('eyzo-token') || localStorage.getItem('eyzo-admin-token'))
   const headers = { ...options.headers }
 
   if (!(options.body instanceof FormData)) {
@@ -37,9 +43,14 @@ export const api = {
       body: JSON.stringify(body),
     }),
   delete: (url) => request(url, { method: 'DELETE' }),
-  upload: (url, file) => {
+  upload: (url, file, fieldName = 'image') => {
     const form = new FormData()
-    form.append('image', file)
+    form.append(fieldName, file)
+    return request(url, { method: 'POST', body: form })
+  },
+  uploadMedia: (url, file) => {
+    const form = new FormData()
+    form.append('media', file)
     return request(url, { method: 'POST', body: form })
   },
 }

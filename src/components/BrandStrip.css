@@ -1,0 +1,90 @@
+.brand-strip {
+  padding: 100px 0 110px;
+  border-top: 1px solid var(--border-primary);
+  border-bottom: 1px solid var(--border-primary);
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+.brand-strip-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.brand-strip-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.brand-strip-title em {
+  font-style: italic;
+  color: var(--accent-gold);
+}
+
+.brand-strip-marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+.brand-strip-marquee::before,
+.brand-strip-marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.brand-strip-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg-primary), transparent);
+}
+
+.brand-strip-marquee::after {
+  right: 0;
+  background: linear-gradient(-90deg, var(--bg-primary), transparent);
+}
+
+.brand-strip-track {
+  display: flex;
+  gap: 80px;
+  white-space: nowrap;
+  animation: marquee 38s linear infinite;
+  padding: 12px 0;
+}
+
+.brand-strip-item {
+  flex-shrink: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  opacity: 0.6;
+  transition: var(--transition-smooth);
+  text-decoration: none;
+}
+
+.brand-strip-item:hover {
+  color: var(--accent-gold);
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .brand-strip {
+    padding: 70px 0 80px;
+  }
+  .brand-strip-track {
+    gap: 56px;
+    animation-duration: 28s;
+  }
+}

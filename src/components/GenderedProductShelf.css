@@ -1,0 +1,147 @@
+.gps {
+  background: var(--bg-primary);
+}
+
+.gps-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.gps-header-text {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.gps-toggle {
+  display: flex;
+  border: 1px solid var(--border-primary);
+  flex-shrink: 0;
+}
+
+.gps-toggle-btn {
+  padding: 14px 24px;
+  background: transparent;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.gps-toggle-btn:hover {
+  color: var(--accent-gold);
+}
+
+.gps-toggle-btn.active {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+.gps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 1024px) {
+  .gps-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 540px) {
+  .gps-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 100%; margin: 0; }
+}
+
+.gps-empty {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-style: italic;
+}
+
+.gps-foot {
+  text-align: center;
+  margin-top: 36px;
+}
+
+.gps-foot-link {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 4px;
+  transition: var(--transition-fast);
+}
+
+.gps-foot-link:hover {
+  border-bottom-color: var(--accent-gold);
+}
+
+.gps-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.gps-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gps-sort-label {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.gps-sort-select {
+  padding: 8px 28px 8px 12px;
+  background: transparent;
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.gps-sort-select:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+}
+
+@media (max-width: 640px) {
+  .gps-controls { width: 100%; justify-content: space-between; }
+  .gps-sort { flex: 0 0 auto; }
+  /* Bigger, reliable tap target on phones. 44px min height matches the
+     Shop-Men/Women toggle beside it; 16px font stops iOS from zoom-jumping
+     on focus (which made the control feel broken). */
+  .gps-sort-select {
+    min-height: 44px;
+    padding: 11px 34px 11px 14px;
+    font-size: 16px;
+    letter-spacing: 0.4px;
+  }
+}

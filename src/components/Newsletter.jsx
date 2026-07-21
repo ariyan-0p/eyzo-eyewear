@@ -18,13 +18,13 @@ export default function Newsletter() {
       <div className="container">
         <div className="newsletter-card">
           <div className="newsletter-content">
-            <p className="section-label" style={{ justifyContent: 'center' }}>Stay in the Loop</p>
+            <p className="section-label" style={{ justifyContent: 'center' }}>The Atelier Letter</p>
             <h2 className="newsletter-title">
-              Be the First to <span className="gradient-text">Know</span>
+              Whispers from <em>the Maison</em>
             </h2>
             <p className="newsletter-subtitle">
-              New brand launches, exclusive deals, and early access to limited-edition 
-              drops from Ray-Ban, Prada, Tom Ford & more — straight to your inbox.
+              Private previews, archival releases, and invitations to limited editions &mdash;
+              shared first with those upon our list.
             </p>
 
             {submitted ? (
@@ -43,15 +43,15 @@ export default function Newsletter() {
                   </svg>
                   <input
                     type="email"
-                    placeholder="Your email address"
+                    placeholder="Your private email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="newsletter-input"
                     required
                   />
                 </div>
-                <button type="submit" className="btn-primary newsletter-btn">
-                  Subscribe
+                <button type="submit" className="btn-gold newsletter-btn">
+                  Join the List
                 </button>
               </form>
             )}

@@ -296,6 +296,9 @@ export default function TryOnPanel({ product }) {
                 </svg>
                 Use Camera
               </button>
+              <p className="tryon-consent">
+                Your photo is sent securely to our AI provider to generate the preview and isn&apos;t shared with anyone else.
+              </p>
             </div>
           )}
 

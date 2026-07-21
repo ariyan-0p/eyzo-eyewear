@@ -1,8 +1,9 @@
-import { createContext, useContext, useState, useCallback } from 'react'
+import { createContext, useContext, useState, useEffect, useCallback } from 'react'
+import { api } from '../utils/api'
 
 const AuthContext = createContext(null)
 const USER_KEY = 'eyzo-user'
-const USERS_KEY = 'eyzo-users'
+const TOKEN_KEY = 'eyzo-token'
 
 function loadJSON(key, fallback) {
   try {
@@ -13,14 +14,30 @@ function loadJSON(key, fallback) {
   }
 }
 
-function saveJSON(key, data) {
-  localStorage.setItem(key, JSON.stringify(data))
-}
-
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => loadJSON(USER_KEY, null))
   const [loading, setLoading] = useState(false)
   const [authModal, setAuthModal] = useState({ open: false, view: 'login' })
+
+  // Validate stored token on mount; refresh the cached user (picks up admin-set
+  // changes like a per-customer price adjustment), or clear if the token is invalid.
+  useEffect(() => {
+    const token = localStorage.getItem(TOKEN_KEY)
+    if (!token || !user) return
+    api.get('/auth/me')
+      .then((fresh) => {
+        if (fresh && (fresh._id || fresh.id)) {
+          localStorage.setItem(USER_KEY, JSON.stringify(fresh))
+          setUser(fresh)
+        }
+      })
+      .catch(() => {
+        localStorage.removeItem(TOKEN_KEY)
+        localStorage.removeItem(USER_KEY)
+        setUser(null)
+      })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const openAuthModal = useCallback((view = 'login') => {
     setAuthModal({ open: true, view })
@@ -34,17 +51,20 @@ export function AuthProvider({ children }) {
     setAuthModal((prev) => ({ ...prev, view }))
   }, [])
 
+  const persistSession = (data) => {
+    const { token, ...userData } = data
+    localStorage.setItem(TOKEN_KEY, token)
+    localStorage.setItem(USER_KEY, JSON.stringify(userData))
+    setUser(userData)
+  }
+
   const login = useCallback(async (email, password) => {
     setLoading(true)
     try {
-      const users = loadJSON(USERS_KEY, [])
-      const found = users.find((u) => u.email === email.toLowerCase() && u.password === password)
-      if (!found) throw new Error('Invalid email or password')
-      const userData = { _id: found._id, name: found.name, email: found.email, role: 'customer' }
-      saveJSON(USER_KEY, userData)
-      setUser(userData)
+      const data = await api.post('/auth/login', { email: email.toLowerCase(), password })
+      persistSession(data)
       closeAuthModal()
-      return userData
+      return data
     } finally {
       setLoading(false)
     }
@@ -53,49 +73,33 @@ export function AuthProvider({ children }) {
   const signup = useCallback(async (name, email, password, phone) => {
     setLoading(true)
     try {
-      const users = loadJSON(USERS_KEY, [])
-      if (users.find((u) => u.email === email.toLowerCase())) {
-        throw new Error('An account with this email already exists')
-      }
-      const newUser = {
-        _id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+      const data = await api.post('/auth/signup', {
         name,
         email: email.toLowerCase(),
         password,
         phone: phone || '',
-        role: 'customer',
-      }
-      users.push(newUser)
-      saveJSON(USERS_KEY, users)
-
-      const userData = { _id: newUser._id, name: newUser.name, email: newUser.email, role: 'customer' }
-      saveJSON(USER_KEY, userData)
-      setUser(userData)
+      })
+      persistSession(data)
       closeAuthModal()
-      return userData
+      return data
     } finally {
       setLoading(false)
     }
   }, [closeAuthModal])
 
   const logout = useCallback(() => {
+    localStorage.removeItem(TOKEN_KEY)
     localStorage.removeItem(USER_KEY)
     setUser(null)
   }, [])
 
   const updateProfile = useCallback(async (updates) => {
     if (!user) throw new Error('Not logged in')
-    const users = loadJSON(USERS_KEY, [])
-    const idx = users.findIndex((u) => u._id === user._id)
-    if (idx !== -1) {
-      if (updates.name) users[idx].name = updates.name
-      if (updates.phone !== undefined) users[idx].phone = updates.phone
-      saveJSON(USERS_KEY, users)
-    }
-    const updated = { ...user, ...updates }
-    saveJSON(USER_KEY, updated)
-    setUser(updated)
-    return updated
+    const updated = await api.put('/auth/me', updates)
+    const merged = { ...user, ...updated }
+    localStorage.setItem(USER_KEY, JSON.stringify(merged))
+    setUser(merged)
+    return merged
   }, [user])
 
   return (

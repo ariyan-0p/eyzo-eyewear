@@ -8,14 +8,11 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <div className="footer-logo-wrap">
-              <svg className="footer-specs" width="24" height="16" viewBox="-2 0 28 22" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="7" cy="11" r="5" /><circle cx="17" cy="11" r="5" /><path d="M12 11c-.2-1.2.5-2 1-2" /><path d="M12 11c.2-1.2-.5-2-1-2" /><path d="M2 9L0 7" /><path d="M22 9l2-2" />
-              </svg>
               <span className="footer-logo">EYZO</span>
+              <span className="footer-logo-tagline">Maison D&apos;Eyewear</span>
             </div>
             <p className="footer-tagline">
-              India&apos;s premier destination for authentic luxury eyewear.
-              Ray-Ban, Burberry, Prada, Tom Ford, Gucci & more.
+              An atelier of authenticated luxury eyewear &mdash; hand-curated, certified, and delivered with the reverence of a private commission. Where precision meets timeless design.
             </p>
             <div className="footer-socials">
               <a href="#" className="social-link" aria-label="Instagram">
@@ -31,32 +28,34 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4 className="footer-heading">Shop</h4>
+            <h4 className="footer-heading">The Collection</h4>
             <Link to="/shop?category=sunglasses" className="footer-link">Sunglasses</Link>
-            <Link to="/shop?category=optical" className="footer-link">Optical Frames</Link>
-            <Link to="/shop?category=sport" className="footer-link">Sport Eyewear</Link>
-            <Link to="/shop?category=luxury" className="footer-link">Luxury Collection</Link>
+            <Link to="/shop?category=optical-frames" className="footer-link">Optical Frames</Link>
+            <Link to="/shop?category=sport-eyewear" className="footer-link">Sport &amp; Performance</Link>
+            <Link to="/shop?category=luxury-collection" className="footer-link">The Luxury Edit</Link>
           </div>
 
           <div className="footer-col">
-            <h4 className="footer-heading">Brands</h4>
-            <Link to="/shop" className="footer-link">Ray-Ban</Link>
-            <Link to="/shop" className="footer-link">Burberry</Link>
-            <Link to="/shop" className="footer-link">Prada</Link>
-            <Link to="/shop" className="footer-link">Tom Ford</Link>
-          </div>
-
-          <div className="footer-col">
-            <h4 className="footer-heading">Help</h4>
-            <a href="#" className="footer-link">Contact Us</a>
-            <a href="#" className="footer-link">Shipping Info</a>
-            <a href="#" className="footer-link">Returns & Exchanges</a>
-            <a href="#" className="footer-link">Authenticity Guarantee</a>
+            <h4 className="footer-heading">Maison</h4>
+            <Link to="/contact" className="footer-link">Contact Us</Link>
+            <Link to="/about" className="footer-link">About Eyzo</Link>
+            <a href="https://wa.me/919885370770" target="_blank" rel="noopener noreferrer" className="footer-link">WhatsApp Concierge</a>
+            <a href="https://www.instagram.com/clearvisioneyewear" target="_blank" rel="noopener noreferrer" className="footer-link">Instagram</a>
           </div>
         </div>
 
         <div className="footer-bottom">
           <p className="footer-copy">&copy; {new Date().getFullYear()} EYZO. All rights reserved.</p>
+          <p className="footer-powered">
+            Powered by{' '}
+            <a
+              href="https://ariyan-0p.github.io/Ariyan-portlio/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ariyan Samal
+            </a>
+          </p>
           <div className="footer-bottom-links">
             <a href="#">Privacy</a>
             <a href="#">Terms</a>

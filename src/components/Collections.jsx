@@ -1,11 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useProducts } from '../context/ProductContext'
 import { SpecsIcon } from './SpecsIcon'
-function getImageUrl(path) {
-  if (!path) return ''
-  if (path.startsWith('http') || path.startsWith('data:')) return path
-  return ''
-}
+import { getImageUrl } from '../utils/api'
 import './Collections.css'
 
 export default function Collections() {
@@ -14,11 +10,10 @@ export default function Collections() {
     <section className="collections section">
       <div className="container">
         <div className="collections-header">
-          <p className="section-label" style={{ justifyContent: 'center' }}>Categories</p>
-          <h2 className="section-title">Shop by Category</h2>
+          <p className="section-label" style={{ justifyContent: 'center' }}>The Houses</p>
+          <h2 className="section-title">Distinguished by <em>Category</em></h2>
           <p className="section-subtitle" style={{ margin: '0 auto' }}>
-            Whether you need everyday shades, performance sport eyewear, or a luxury statement piece — 
-            we&apos;ve curated the best from the world&apos;s top brands.
+            From everyday optical to the statement sun &mdash; each category curated with the same exacting standard, drawing only from the world&apos;s most storied ateliers.
           </p>
         </div>
 

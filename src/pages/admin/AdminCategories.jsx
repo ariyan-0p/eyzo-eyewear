@@ -1,13 +1,8 @@
 import { useState } from 'react'
 import { useProducts } from '../../context/ProductContext'
+import { getImageUrl } from '../../utils/api'
 
-function getImageUrl(path) {
-  if (!path) return ''
-  if (path.startsWith('http') || path.startsWith('data:')) return path
-  return ''
-}
-
-const EMPTY = { name: '', description: '', gradient: 'linear-gradient(145deg, #1a1a1a, #2a2a2a, #1a1a1a)', order: 0 }
+const EMPTY = { name: '', description: '', gradient: 'linear-gradient(145deg, #1a1a1a, #2a2a2a, #1a1a1a)', order: 0, showOnHomepage: true }
 
 export default function AdminCategories() {
   const { categories, addCategory, updateCategory, deleteCategory, uploadCategoryImage } = useProducts()
@@ -30,7 +25,7 @@ export default function AdminCategories() {
 
   const startEdit = (cat) => {
     setEditing(cat._id)
-    setForm({ name: cat.name, description: cat.description || '', gradient: cat.gradient || EMPTY.gradient, order: cat.order || 0 })
+    setForm({ name: cat.name, description: cat.description || '', gradient: cat.gradient || EMPTY.gradient, order: cat.order || 0, showOnHomepage: cat.showOnHomepage !== false })
     setImagePreview(getImageUrl(cat.image))
     setImageFile(null)
     setError('')
@@ -122,6 +117,16 @@ export default function AdminCategories() {
                   </div>
                 </div>
               </div>
+              <label className="admin-switch-row">
+                <div className="admin-switch">
+                  <input type="checkbox" checked={form.showOnHomepage} onChange={(e) => set('showOnHomepage', e.target.checked)} />
+                  <span className="admin-switch-track" />
+                </div>
+                <div>
+                  <span className="admin-switch-label">Show on Homepage</span>
+                  <span className="admin-switch-hint">Display this category in the homepage Collections grid</span>
+                </div>
+              </label>
               {error && <p className="admin-field-error">{error}</p>}
               <button type="submit" className="admin-btn admin-btn--primary" disabled={saving}>
                 {saving ? 'Saving...' : editing ? 'Update Category' : 'Add Category'}
@@ -149,7 +154,10 @@ export default function AdminCategories() {
                         <div className="admin-cat-item-swatch" style={{ background: cat.gradient }} />
                       )}
                       <div>
-                        <span className="admin-cat-item-name">{cat.name}</span>
+                        <span className="admin-cat-item-name">
+                          {cat.name}
+                          {cat.showOnHomepage === false && <span className="admin-cat-hidden-badge">Hidden from homepage</span>}
+                        </span>
                         <span className="admin-cat-item-slug">{cat.slug}</span>
                         {cat.description && <span className="admin-cat-item-desc">{cat.description}</span>}
                       </div>

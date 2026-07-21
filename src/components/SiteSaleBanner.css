@@ -1,0 +1,79 @@
+.site-sale-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 9px 20px;
+  background: linear-gradient(90deg, #0a0a0a, #1a1a1a 35%, #0a0a0a);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-gold);
+  position: relative;
+  z-index: 100;
+  transition: background 0.2s ease;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.site-sale-banner:hover {
+  background: linear-gradient(90deg, #0a0a0a, #2a2a2a 35%, #0a0a0a);
+}
+
+.ssb-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 0 0 rgba(184, 146, 74, 0.7);
+  animation: ssb-pulse 1.4s ease-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes ssb-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(184, 146, 74, 0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(184, 146, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(184, 146, 74, 0); }
+}
+
+.ssb-label { color: var(--accent-gold); }
+.ssb-pct { color: #fff; }
+.ssb-timer { color: rgba(255, 255, 255, 0.85); }
+.ssb-timer strong {
+  color: var(--accent-gold);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ssb-sep { color: rgba(255, 255, 255, 0.35); }
+
+.ssb-cta {
+  margin-left: 8px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .site-sale-banner {
+    gap: 8px;
+    padding: 8px 12px;
+    font-size: 0.65rem;
+    letter-spacing: 1.2px;
+  }
+  .ssb-cta {
+    border-left: 0;
+    padding-left: 0;
+    margin-left: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ssb-sep:nth-of-type(2),
+  .ssb-cta { display: none; } /* show only "Flash sale · 20% off · Ends in Xm" on tiny screens */
+}
